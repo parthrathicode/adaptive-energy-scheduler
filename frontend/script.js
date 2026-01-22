@@ -1,4 +1,6 @@
-const API_BASE = "http://127.0.0.1:5000";
+// Use relative API path for Vercel deployment
+// For local development, change to: "http://127.0.0.1:5000"
+const API_BASE = window.location.origin;
 
 const numProcessesInput = document.getElementById("numProcesses");
 const burstMinInput = document.getElementById("burstMin");
@@ -27,7 +29,7 @@ runBtn.addEventListener("click", () => {
   statusEl.textContent = "Running scheduler...";
   runBtn.disabled = true;
 
-  fetch(`${API_BASE}/schedule`, {
+  fetch(`${API_BASE}/api/schedule`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

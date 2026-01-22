@@ -84,6 +84,52 @@ python -m http.server 8000
 
 Then open `http://127.0.0.1:8000` in your browser.
 
+## Deployment to Vercel
+
+### Prerequisites
+- Vercel account (sign up at https://vercel.com)
+- Vercel CLI installed: `npm i -g vercel`
+
+### Steps to Deploy
+
+1. **Install Vercel CLI** (if not already installed):
+```bash
+npm install -g vercel
+```
+
+2. **Login to Vercel**:
+```bash
+vercel login
+```
+
+3. **Deploy from project root**:
+```bash
+vercel
+```
+
+4. **Follow the prompts**:
+   - Link to existing project? **No** (first time)
+   - Project name: `adaptive-energy-scheduler` (or your choice)
+   - Directory: `.` (current directory)
+   - Override settings? **No**
+
+5. **Production deployment**:
+```bash
+vercel --prod
+```
+
+### Vercel Configuration
+
+The project includes:
+- `vercel.json` - Configuration for serverless functions and routing
+- `api/schedule.py` - Serverless function for the scheduling API
+- `.vercelignore` - Files to exclude from deployment
+
+### API Endpoints
+
+After deployment, your API will be available at:
+- `https://your-project.vercel.app/api/schedule`
+
 ## Usage
 
 1. **Enter workload parameters:**
@@ -102,7 +148,7 @@ Then open `http://127.0.0.1:8000` in your browser.
 
 ## API Endpoints
 
-### POST `/schedule`
+### POST `/api/schedule`
 
 Run adaptive scheduler with given parameters.
 
@@ -134,19 +180,23 @@ Run adaptive scheduler with given parameters.
 ```
 adaptive_energy_scheduler/
 │
+├── api/
+│   └── schedule.py          # Vercel serverless function
+│
 ├── backend/
-│   ├── app.py                 # Flask server and API endpoints
-│   ├── scheduler.py           # FCFS and Round Robin implementations
-│   ├── adaptive_scheduler.py  # Adaptive selection logic
-│   └── energy_model.py       # Energy computation models
+│   ├── app.py               # Flask server (local dev)
+│   ├── scheduler.py         # FCFS and Round Robin implementations
+│   ├── adaptive_scheduler.py # Adaptive selection logic
+│   └── energy_model.py     # Energy computation models
 │
 ├── frontend/
-│   ├── index.html            # Main HTML page
-│   ├── style.css             # Styling
-│   └── script.js             # Frontend logic and API calls
+│   ├── index.html           # Main HTML page
+│   ├── style.css            # Styling
+│   └── script.js            # Frontend logic and API calls
 │
-├── requirements.txt          # Python dependencies
-└── README.md                 # This file
+├── vercel.json              # Vercel configuration
+├── requirements.txt         # Python dependencies
+└── README.md                # This file
 ```
 
 ## Energy Model Details
@@ -165,7 +215,6 @@ adaptive_energy_scheduler/
 ## Limitations
 
 - Simulation-based energy model (not real hardware measurements)
-- Localhost deployment only
 - Single-user access
 - Processes arrive at time 0 (simplified model)
 
@@ -174,7 +223,6 @@ adaptive_energy_scheduler/
 - Real-time workload monitoring
 - Live CPU energy sensors integration
 - Machine learning-based adaptive decisions
-- Cloud deployment
 - Support for more scheduling algorithms (SJF, Priority, etc.)
 - Gantt chart visualization for scheduling timeline
 
